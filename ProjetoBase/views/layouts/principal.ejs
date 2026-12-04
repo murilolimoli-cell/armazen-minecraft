@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armazém Minecraft</title>
+    <!-- Referência ao arquivo CSS externo para o estilo -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container-principal">
+        <header class="header-main">
+            <div class="header-content">
+                <nav class="nav-menu">
+                    <div class="nav-logo">
+                        <img src="/img/bauMinecraft.png" alt="Ícone de Armazém" class="rounded-lg">
+                        <span>Armazém de Itens</span>
+                    </div>
+                    <ul class="nav-links">
+                        <li><a href="/" class="nav-link">Home</a></li>
+                        <li><a href="/usuarios/listar" class="nav-link">Usuarios</a></li>
+                        <li><a href="/usuarios/login" class="nav-link">Login</a></li>
+                        <li><a href="/categorias/listar" class="nav-link">Categorias</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <%- body %>
+        </main>
+    </div>
+
+    <footer>
+        &copy; 2026 SESI / SENAI
+    </footer>
+</body>
+</html>

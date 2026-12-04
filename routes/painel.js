@@ -1,0 +1,91 @@
+const express = require('express');
+const router = express.Router();
+const bd = require('../conexao');
+
+router.get('/', async (req, res) => {
+  try {
+    const mensagem = req.query.mensagem || null;
+
+    // busca o total de produtos em estoque
+    const resultProdutos = await bd.query(
+      'SELECT SUM(estoque) AS total_estoque FROM produtos'
+    );
+    const totalEstoque = resultProdutos.rows[0].total_estoque || 0;
+
+    // busca o total de categorias (CORRIGIDO: COUNT(*))
+    const resultCategorias = await bd.query(
+      'SELECT COUNT(*) AS total_categorias FROM categorias'
+    );
+    const totalCategorias = resultCategorias.rows[0].total_categorias || 0;
+
+    // busca a soma total dos preços dos produtos
+    const resultSomaPrecos = await bd.query(
+      'SELECT SUM(valor * estoque) AS soma_total_precos FROM produtos'
+    );
+    const somaTotalPrecos = Number(resultSomaPrecos.rows[0].soma_total_precos || 0);
+
+    // busca o total de produtos com estoque menor que o estoque minimo (CORRIGIDO: COUNT(*))
+    const resultEstoqueMinimo = await bd.query(
+      'SELECT COUNT(*) AS produtos_abaixo_minimo FROM produtos WHERE estoque < estoque_minimo'
+    );
+    const produtosAbaixoMinimo = resultEstoqueMinimo.rows[0].produtos_abaixo_minimo || 0;
+
+    // consulta produtos abaixo de estoque minimo
+    const resultProdutosAbaixoMinimo = await bd.query(`
+      SELECT p.id_produto, p.nome AS nome_produto, p.estoque,
+             p.estoque_minimo, p.valor, p.imagem,
+             c.nome AS nome_categoria
+      FROM produtos p
+      JOIN categorias c ON p.id_categoria = c.id_categoria
+      WHERE p.estoque < p.estoque_minimo
+      ORDER BY p.estoque ASC
+    `);
+    const produtosAbaixoMinimoList = resultProdutosAbaixoMinimo.rows;
+
+    const resultValorPorCategoria = await bd.query(`
+        SELECT c.nome,
+              SUM(p.valor * p.estoque) AS valor_total
+        FROM produtos p
+        JOIN categorias c ON p.id_categoria = c.id_categoria
+        GROUP BY c.nome
+        `);
+
+        const categoriasData = resultValorPorCategoria.rows.map(row => ({
+            label: row.nome,
+            value: Number(row.valor_total || 0)
+        }));
+
+        const resultEstoquePorProduto = await bd.query('SELECT nome, estoque FROM produtos ORDER BY estoque DESC LIMIT 5');
+
+        const produtosData = resultEstoquePorProduto.rows.map(row => ({
+            label: row.nome,
+            value: Number(row.estoque || 0)
+        }));
+
+    // cria um único objeto data com todas as informações
+    const data = {
+      totalEstoque: totalEstoque,
+      totalCategorias: totalCategorias,
+      valorTotalEstoque: somaTotalPrecos.toFixed(2).replace('.', ','),
+      produtosAbaixoMinimo: produtosAbaixoMinimo,
+      produtosAbaixoMinimoList: produtosAbaixoMinimoList,
+      categorias: {
+        labels: categoriasData.map(item => item.label),
+        values: categoriasData.map(item => item.value)
+      },
+      produtos: {
+        labels: produtosData.map(item => item.label),
+        values: produtosData.map(item => item.value)
+      }
+    };
+
+    res.render('painel', { mensagem, data });
+  } catch (err) {
+    console.error('Erro ao buscar dados do painel: ', err);
+    res.status(500).send('Erro ao carregar dados do painel.');
+  }
+}); 
+
+module 
+
+module.exports = router;

@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Armazém Minecraft :3 🍒</title>
-
-  <!-- Foto personalizada na aba do navegador -->
-  <link rel="icon" type="image/jpg" href="/icon.jpg">
-
-  <!-- CSS principal do projeto -->
+  <title>Armazém Minecraft</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -16,31 +11,35 @@
     <header class="header-main">
       <div class="header-content">
         <nav class="nav-menu">
-          <a href="/painel" class="nav-logo">
-            <img src="/favicon.png" alt="Logo">
-            <span>Armazém Minecraft :3</span>
-          </a>
-
+          <div class="nav-logo">
+            <img src="/img/petalas.jpg" alt="Ícone de Armazém" class="rounded-lg">
+            <span>Armazém de Itens</span>
+          </div>
           <ul class="nav-links">
-            <li><a href="/painel" class="nav-link">Painel 🎀</a></li>
-            <li><a href="/produtos" class="nav-link">Produtos 🍰</a></li>
-            <li><a href="/categorias" class="nav-link">Categorias 🍓</a></li>
-            <li><a href="/movimentacoes" class="nav-link">Movimentações ✨</a></li>
-            <li><a href="/usuarios" class="nav-link">Usuários ^w^</a></li>
-
             <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %>
-              <li><a href="/logout" class="nav-link">Sair >_<</a></li>
+              <li><a href="/movimentacoes/listar_estoque" class="nav-link">Estoque</a></li>
+            <% } %>
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/categorias/listar" class="nav-link">Categorias</a></li>
+            <li><a href="/usuarios/listar" class="nav-link">Usuarios</a></li>
+
+            <li><a href="/produtos/listar" class="nav-link">Produtos</a></li>
+            <li><a href="/movimentacoes/listar" class="nav-link">Movimentações</a></li>
+            <% if (typeof usuarioLogado !== 'undefined' && usuarioLogado) { %>
+              <li><a href="/logout" class="nav-link">Sair</a></li>
             <% } else { %>
-              <li><a href="/usuarios/login" class="nav-link">Entrar :3</a></li>
+              <li><a href="/usuarios/login" class="nav-link">Login</a></li>
             <% } %>
           </ul>
         </nav>
       </div>
     </header>
-
     <main class="main-content">
       <%- body %>
     </main>
   </div>
+  <footer>
+    &copy; 2026 SESI / SENAI ILMBF &lt;3
+  </footer>
 </body>
 </html>
